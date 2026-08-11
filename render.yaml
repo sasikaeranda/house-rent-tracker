@@ -1,0 +1,26 @@
+# Render Infrastructure Blueprint Configuration
+
+services:
+  # Web Service (Express Server + HTML/JS Frontend)
+  - type: web
+    name: house-rent-tracker
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: house-rent-db
+          property: connectionString
+
+databases:
+  # PostgreSQL Database Instance
+  - name: house-rent-db
+    databaseName: rent_tracker_db
+    user: rent_user
+    plan: free
